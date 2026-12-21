@@ -1,8 +1,14 @@
+
 {
   "name": "dr-kam-elevage",
   "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "build": "echo Build preparation complete"
+  "description": "Logiciel de gestion d'élevage DR K.A.M",
+  "dependencies": {
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
   }
 }
