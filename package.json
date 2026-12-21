@@ -4,7 +4,7 @@
   "private": true,
   "description": "Logiciel de gestion d'élevage DR K.A.M",
   "scripts": {
-    "build": "mkdir -p www && cp 'index(1).html' www/index.html"
+    "build": "mkdir -p www && cp 'index(1).html' www/index.html && cp file_00000000541481f4af34acdf7647f4d4.png www/logo.png"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
