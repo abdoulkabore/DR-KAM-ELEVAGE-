@@ -1,0 +1,47 @@
+name: Construire KAM ELEVAGE APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installer les dependances
+        run: npm install
+
+      - name: Copier le logiciel
+        run: npm run build
+
+      - name: Creer le projet Android
+        run: npx cap add android
+
+      - name: Synchroniser Android
+        run: npx cap sync android
+
+      - name: Construire APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Recuperer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KAM-ELEVAGE-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
